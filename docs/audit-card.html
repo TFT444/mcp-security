@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1200px; height: 940px; }
+      body {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        background: #0b0f17;
+        color: #cdd9ec;
+        padding: 56px 60px;
+      }
+      .caption { color: #6ea8fe; font-size: 22px; letter-spacing: 2px; text-transform: uppercase; }
+      .caption2 { color: #7d93b4; font-size: 20px; margin-top: 8px; margin-bottom: 30px; }
+      .term {
+        background: #0d1322;
+        border: 1px solid #22304a;
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .bar { background: #121a2c; padding: 14px 18px; border-bottom: 1px solid #22304a; }
+      .dot { display:inline-block; width:13px; height:13px; border-radius:50%; margin-right:8px; }
+      .r { background:#f85149; } .y { background:#d29922; } .g { background:#3fb950; }
+      .bar span { color:#7d93b4; font-size:15px; margin-left:12px; }
+      pre { padding: 26px 28px; font-size: 20px; line-height: 1.55; white-space: pre; }
+      .cmd { color: #6ea8fe; }
+      .head { color: #e6edf6; }
+      .warn { color: #d29922; }
+      .pass { color: #3fb950; }
+      .muted { color: #7d93b4; }
+      .big { color: #e6edf6; font-weight: 700; }
+      footer { margin-top: 30px; display:flex; justify-content: space-between; font-size: 20px; color:#9fb2ce; }
+      .repo { color:#6ea8fe; }
+    </style>
+  </head>
+  <body>
+    <div class="caption">Real audit, real published server</div>
+    <div class="caption2">scanning the official @modelcontextprotocol/server-filesystem, run locally</div>
+
+    <div class="term">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>mcp-security scan</span></div>
+<pre><span class="cmd">$ mcp-security scan npx -y @modelcontextprotocol/server-filesystem ./</span>
+
+  <span class="head">mcp-security :: scan report :: server-filesystem</span>
+
+  TOOL                      RISK  VERDICT  FINDING
+  read_file                 3     <span class="warn">WARN</span>     Over-broad 'path' accepts any value
+  write_file                3     <span class="warn">WARN</span>     Over-broad 'path' accepts any value
+  edit_file                 3     <span class="warn">WARN</span>     Over-broad 'path' accepts any value
+  list_directory            3     <span class="warn">WARN</span>     Over-broad 'path' accepts any value
+  directory_tree            3     <span class="warn">WARN</span>     Over-broad 'path' accepts any value
+  search_files              3     <span class="warn">WARN</span>     Over-broad 'path' accepts any value
+  <span class="muted">... 12 of 16 tools flagged ...</span>
+  move_file                 0     <span class="pass">PASS</span>     clean
+  list_allowed_directories  0     <span class="pass">PASS</span>     clean
+
+  <span class="big">Overall server threat score: 3 / 10   SUSPICIOUS</span>
+  16 tools scanned, 0 blocked, 12 warnings</pre>
+    </div>
+
+    <footer>
+      <div class="muted">honest read: least-privilege note, mitigated by the server's allow-list</div>
+      <div class="repo">github.com/TFT444/mcp-security</div>
+    </footer>
+  </body>
+</html>
