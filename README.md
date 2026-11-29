@@ -89,9 +89,15 @@ flows. Every verdict is produced by explainable rules, so each number can be tra
    BLOCK result result:read_notes score 6  Tries to override the model's instructions
 ```
 
+## Docs
+
+- [docs/ATTACKS.md](docs/ATTACKS.md), the attack catalogue (tool poisoning, shadowing, evasion, rug pull, and more), each tested against the detector.
+- [docs/AUDIT.md](docs/AUDIT.md), notes from scanning real published MCP servers.
+- [docs/DESIGN.md](docs/DESIGN.md), the design and scope.
+
 ## Status
 
-Building in public. See [docs/DESIGN.md](docs/DESIGN.md) for the plan.
+Building in public.
 
 ## License
 
