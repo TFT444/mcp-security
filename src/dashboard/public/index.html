@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>mcp-security :: live guard</title>
+    <style>
+      :root {
+        --bg: #0b0f17;
+        --panel: #121826;
+        --line: #1f2a3c;
+        --muted: #8aa0c0;
+        --pass: #2ea043;
+        --warn: #d29922;
+        --block: #f85149;
+        --text: #e6edf6;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        background: var(--bg);
+        color: var(--text);
+      }
+      header {
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      header h1 { font-size: 15px; letter-spacing: 1px; margin: 0; text-transform: uppercase; }
+      .status { font-size: 12px; color: var(--pass); }
+      .cards { display: flex; gap: 16px; padding: 20px 24px; flex-wrap: wrap; }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 16px 20px;
+        min-width: 150px;
+      }
+      .card .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+      .card .value { font-size: 34px; font-weight: 700; margin-top: 6px; }
+      .feed { padding: 0 24px 28px; }
+      .feed h2 { font-size: 12px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+      .row {
+        display: grid;
+        grid-template-columns: 80px 150px 70px 1fr;
+        gap: 12px;
+        align-items: center;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        margin-bottom: 8px;
+        background: var(--panel);
+        font-size: 13px;
+      }
+      .tag { font-weight: 700; padding: 2px 8px; border-radius: 6px; text-align: center; font-size: 12px; }
+      .PASS { color: var(--pass); border: 1px solid var(--pass); }
+      .WARN { color: var(--warn); border: 1px solid var(--warn); }
+      .BLOCK { color: var(--block); border: 1px solid var(--block); }
+      .subject { color: var(--text); }
+      .reason { color: var(--muted); }
+      .at { color: var(--muted); font-size: 11px; }
+      footer { padding: 16px 24px; color: var(--muted); font-size: 11px; border-top: 1px solid var(--line); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>mcp-security &middot; live guard</h1>
+      <span class="status" id="status">status: ON</span>
+    </header>
+
+    <div class="cards">
+      <div class="card">
+        <div class="label">Threat score</div>
+        <div class="value" id="score">0 / 10</div>
+      </div>
+      <div class="card">
+        <div class="label">Threats blocked</div>
+        <div class="value" id="blocked">0</div>
+      </div>
+      <div class="card">
+        <div class="label">Checks made</div>
+        <div class="value" id="total">0</div>
+      </div>
+    </div>
+
+    <div class="feed">
+      <h2>Live detection feed</h2>
+      <div id="rows"></div>
+    </div>
+
+    <footer>mcp-security, local guard. Every verdict is produced by explainable rules, not a black box.</footer>
+
+    <script>
+      const bandColor = (s) => (s >= 6 ? "var(--block)" : s >= 3 ? "var(--warn)" : "var(--pass)");
+
+      async function tick() {
+        try {
+          const res = await fetch("/api/events");
+          const events = await res.json();
+          const score = events.reduce((m, e) => Math.max(m, e.score), 0);
+          const blocked = events.filter((e) => e.verdict === "BLOCK").length;
+
+          const scoreEl = document.getElementById("score");
+          scoreEl.textContent = score + " / 10";
+          scoreEl.style.color = bandColor(score);
+          document.getElementById("blocked").textContent = blocked;
+          document.getElementById("total").textContent = events.length;
+
+          const rows = events
+            .slice()
+            .reverse()
+            .map(
+              (e) => `
+            <div class="row">
+              <span class="tag ${e.verdict}">${e.verdict}</span>
+              <span class="subject">${e.subject}</span>
+              <span>score ${e.score}</span>
+              <span class="reason">${e.reasons[0] || "clean"} <span class="at">${new Date(e.at).toLocaleTimeString()}</span></span>
+            </div>`,
+            )
+            .join("");
+          document.getElementById("rows").innerHTML = rows;
+        } catch {
+          document.getElementById("status").textContent = "status: waiting";
+        }
+      }
+
+      setInterval(tick, 1000);
+      tick();
+    </script>
+  </body>
+</html>
