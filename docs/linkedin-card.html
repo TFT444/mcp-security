@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1200px; height: 1200px; }
+      body {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        background: radial-gradient(1200px 800px at 20% -10%, #15213a 0%, #0b0f17 55%);
+        color: #e6edf6;
+        padding: 64px 68px;
+      }
+      .kicker { color: #6ea8fe; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; }
+      h1 { font-size: 64px; margin-top: 10px; letter-spacing: -1px; }
+      .sub { color: #9fb2ce; font-size: 26px; margin-top: 16px; line-height: 1.5; max-width: 980px; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+      .panel {
+        background: #121826cc;
+        border: 1px solid #22304a;
+        border-radius: 16px;
+        padding: 28px 30px;
+      }
+      .panel h2 { font-size: 22px; color: #e6edf6; letter-spacing: 1px; text-transform: uppercase; }
+      .panel .hint { color: #7d93b4; font-size: 16px; margin-top: 4px; }
+      ul { list-style: none; margin-top: 18px; }
+      li { font-size: 21px; padding: 7px 0; color: #cdd9ec; }
+      li b { color: #fff; }
+      .pass { color: #3fb950; }
+      .warn { color: #d29922; }
+      .block { color: #f85149; }
+      .audit-row { display: flex; justify-content: space-between; font-size: 20px; padding: 8px 0; border-bottom: 1px solid #1c2740; }
+      .audit-row span:last-child { color: #9fb2ce; }
+      footer {
+        position: absolute; bottom: 56px; left: 68px; right: 68px;
+        display: flex; justify-content: space-between; align-items: center;
+        font-size: 22px; color: #9fb2ce;
+      }
+      .tags b { color: #e6edf6; }
+      .repo { color: #6ea8fe; }
+      .chip { display:inline-block; border:1px solid #2a3b5c; border-radius: 999px; padding: 4px 12px; font-size: 15px; color:#9fb2ce; margin-right:8px; }
+    </style>
+  </head>
+  <body>
+    <div class="kicker">AI Agent Security &middot; Model Context Protocol</div>
+    <h1>mcp-security</h1>
+    <div class="sub">
+      A scanner and a fail-closed runtime guard that detect tool poisoning and result injection
+      before a malicious MCP server can turn an AI agent against its user.
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h2>Attacks it detects</h2>
+        <div class="hint">built as a red-team corpus, each tested</div>
+        <ul>
+          <li><b>Tool poisoning</b> and <b>result injection</b></li>
+          <li><b>Tool shadowing</b> (cross-tool hijack)</li>
+          <li><b>Evasion</b>: zero-width + base64 payloads</li>
+          <li><b>Over-permissioned</b> parameters</li>
+          <li><b>Rug pulls</b> (definition changes after approval)</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h2>Audited real servers</h2>
+        <div class="hint">official, published MCP servers, run locally</div>
+        <ul>
+          <li class="audit-row"><span>server-filesystem</span><span class="warn">12 over-permission</span></li>
+          <li class="audit-row"><span>server-everything</span><span class="warn">2 flagged, 14 clean</span></li>
+          <li style="margin-top:14px; font-size:18px; color:#7d93b4;">
+            No false alarms on clean tools. Every verdict traces to a named rule.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:28px;">
+      <span class="chip">scan: stdio / npx / remote URL</span>
+      <span class="chip">guard: fail-closed</span>
+      <span class="chip">30 tests</span>
+      <span class="chip">CI green</span>
+    </div>
+
+    <footer>
+      <div class="tags">built in <b>TypeScript</b> on the official <b>MCP SDK</b></div>
+      <div class="repo">github.com/TFT444/mcp-security</div>
+    </footer>
+  </body>
+</html>
