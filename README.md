@@ -52,7 +52,13 @@ npm run demo      # watch the attack succeed, then the guard block it (no API ke
 
 ```bash
 npm run build
+
+# local server over stdio
 node dist/cli/scan.js node dist/demo/poisoned-server.js
+node dist/cli/scan.js npx -y @modelcontextprotocol/server-everything
+
+# remote server hosted on a website, over HTTP (add --sse for the older transport)
+node dist/cli/scan.js https://example.com/mcp
 ```
 
 Prints a scored report and exits 1 if any tool is BLOCKed (so it can gate CI).
