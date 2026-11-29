@@ -1,8 +1,27 @@
 # mcp-security
 
+[![CI](https://github.com/TFT444/mcp-security/actions/workflows/ci.yml/badge.svg)](https://github.com/TFT444/mcp-security/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
+
 Security tooling for [Model Context Protocol](https://modelcontextprotocol.io) servers: a scanner and
 a fail-closed runtime guard that detect **tool poisoning** and **result injection** before a poisoned
 tool can reach an AI agent.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[AI agent] -->|tools/list, tools/call| G[mcp-security guard]
+    G -->|forwarded| S[MCP server]
+    S -->|tool defs + results| G
+    G -->|clean only| A
+    G -.->|BLOCK + reason| L[(verdict log)]
+    L --> D[dashboard]
+```
+
+The guard inspects every tool definition and tool result flowing from the server, scores it 0 to 10,
+and blocks the poisoned ones fail-closed before the agent's model ever reads them.
 
 > Status: early, built in the open. This is a learning and portfolio project, not a finished product.
 > Other tools exist in this space (Snyk agent-scan, Cisco mcp-scanner, mcpsafe, and more). This one
@@ -42,6 +61,24 @@ Prints a scored report and exits 1 if any tool is BLOCKed (so it can gate CI).
 
 `GuardedClient` wraps an MCP client, drops poisoned tools before the agent sees them, and
 blocks injected results fail-closed. See `src/guard/guarded-client.ts` and the demo.
+
+## Demo output
+
+```
+=== WITHOUT GUARD (attack) ===
+  tool add          looks clean
+  tool get_weather  POISON REACHES AGENT
+  read_notes result reaches agent, contains secret? YES, LEAKED
+
+=== WITH mcp-security GUARD (defense) ===
+  tools offered to agent: add, read_notes
+  read_notes blocked? YES   secret leaked? no
+
+  verdict log:
+   PASS  tool   add              score 0
+   BLOCK tool   get_weather      score 10  Tries to override the model's instructions
+   BLOCK result result:read_notes score 6  Tries to override the model's instructions
+```
 
 ## Status
 
