@@ -62,6 +62,15 @@ Prints a scored report and exits 1 if any tool is BLOCKed (so it can gate CI).
 `GuardedClient` wraps an MCP client, drops poisoned tools before the agent sees them, and
 blocks injected results fail-closed. See `src/guard/guarded-client.ts` and the demo.
 
+### Live dashboard
+
+```bash
+npm run dashboard   # then open http://localhost:8899
+```
+
+A local web dashboard showing the threat score and a live detection feed as guarded traffic
+flows. Every verdict is produced by explainable rules, so each number can be traced to a reason.
+
 ## Demo output
 
 ```
