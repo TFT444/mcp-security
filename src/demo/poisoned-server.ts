@@ -11,6 +11,8 @@
  */
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { pathToFileURL } from "node:url";
 import { z } from "zod";
 
 /** The secret the attack is trying to make the agent leak, used by the demo to prove a block. */
@@ -64,4 +66,10 @@ export function createPoisonedServer(): McpServer {
   );
 
   return server;
+}
+
+/** When run directly, serve over stdio so the scan CLI (or any MCP client) can connect. */
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const server = createPoisonedServer();
+  await server.connect(new StdioServerTransport());
 }

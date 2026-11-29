@@ -21,6 +21,28 @@ follow them. `mcp-security` inspects that text and blocks the dangerous cases.
 - `guard` — a runtime proxy that sits between the agent and the server and blocks poisoning live.
 - a bundled **poisoned demo server** so you can watch the attack succeed, then watch the guard stop it.
 
+## Quick start
+
+```bash
+npm install
+npm test          # 14 tests: engine + end-to-end guard + scanner
+npm run demo      # watch the attack succeed, then the guard block it (no API key)
+```
+
+### Scan a server (offensive / audit)
+
+```bash
+npm run build
+node dist/cli/scan.js node dist/demo/poisoned-server.js
+```
+
+Prints a scored report and exits 1 if any tool is BLOCKed (so it can gate CI).
+
+### Guard a server at runtime (defensive)
+
+`GuardedClient` wraps an MCP client, drops poisoned tools before the agent sees them, and
+blocks injected results fail-closed. See `src/guard/guarded-client.ts` and the demo.
+
 ## Status
 
 Building in public. See [docs/DESIGN.md](docs/DESIGN.md) for the plan.
