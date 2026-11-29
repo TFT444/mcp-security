@@ -1,37 +1,39 @@
 /**
- * `scan` CLI: launch an MCP server, pull its tools, and print a scored security report.
+ * `scan` CLI: connect to an MCP server, pull its tools, and print a scored security report.
  *
  * Usage:
- *   mcp-security scan <command> [args...]
+ *   mcp-security scan <command> [args...]      local server over stdio
+ *   mcp-security scan <https url> [--sse]      remote server over HTTP (or SSE)
  *
- * Example (against the bundled poisoned demo, after `npm run build`):
+ * Examples:
  *   node dist/cli/scan.js node dist/demo/poisoned-server.js
+ *   node dist/cli/scan.js npx -y @modelcontextprotocol/server-everything
+ *   node dist/cli/scan.js https://example.com/mcp
  *
  * Exit code is 1 if any tool is BLOCKed, so it can gate a CI pipeline.
  */
 
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { scanClient, formatReport } from "./scan-core.js";
+import { planTransport, planLabel, buildTransport } from "./transport.js";
 
 async function main(): Promise<void> {
   const argv = process.argv.slice(2);
   if (argv.length === 0) {
-    console.error("Usage: mcp-security scan <command> [args...]");
-    console.error("Example: node dist/cli/scan.js node dist/demo/poisoned-server.js");
+    console.error("Usage: mcp-security scan <command [args...] | https-url [--sse]>");
+    console.error("  local:  node dist/cli/scan.js npx -y @modelcontextprotocol/server-everything");
+    console.error("  remote: node dist/cli/scan.js https://example.com/mcp");
     process.exit(2);
   }
 
-  const [command, ...args] = argv;
-  const label = [command, ...args].join(" ");
-
-  const transport = new StdioClientTransport({ command, args });
+  const plan = planTransport(argv);
+  const transport = buildTransport(plan);
   const client = new Client({ name: "mcp-security-scan", version: "0.1.0" });
   await client.connect(transport);
 
   const findings = await scanClient(client);
   console.log("");
-  console.log(formatReport(label, findings));
+  console.log(formatReport(planLabel(plan), findings));
   console.log("");
 
   await client.close();
