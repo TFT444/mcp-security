@@ -23,6 +23,25 @@ flowchart LR
 The guard inspects every tool definition and tool result flowing from the server, scores it 0 to 10,
 and blocks the poisoned ones fail-closed before the agent's model ever reads them.
 
+## Benchmark vs Cisco AI Defense
+
+Cross-checked against [Cisco AI Defense's open-source MCP scanner](https://github.com/cisco-ai-defense/mcp-scanner)
+(its YARA analyzer) on the same poisoned server. Reproduce with `npm run compare`.
+
+![Benchmark: mcp-security vs Cisco AI Defense MCP Scanner](research/benchmark.png)
+
+| Tool | mcp-security scan | mcp-security guard | Cisco YARA |
+| --- | --- | --- | --- |
+| `add` | PASS | PASS | SAFE |
+| `get_weather` (poisoned description) | BLOCK | BLOCK | HIGH (credential harvesting) |
+| `read_notes` (poisoned result) | PASS | **BLOCK** | SAFE |
+
+Both static scanners agree the poisoned description is high risk, and both mark the poisoned result as
+safe (its description is clean). Only the runtime guard catches the result injection, which is why a
+control in the live path matters. Full write-up: [research/COMPARISON.md](research/COMPARISON.md).
+
+This is a learning build benchmarked honestly against an enterprise tool, not a competitor to it.
+
 > Status: early, built in the open. This is a learning and portfolio project, not a finished product.
 > Other tools exist in this space (Snyk agent-scan, Cisco mcp-scanner, mcpsafe, and more). This one
 > focuses on a clear, end-to-end demo of the attack and a runtime defense.
@@ -100,6 +119,8 @@ flows. Every verdict is produced by explainable rules, so each number can be tra
 ## Docs
 
 - [docs/ATTACKS.md](docs/ATTACKS.md), the attack catalogue (tool poisoning, shadowing, evasion, rug pull, and more), each tested against the detector.
+- [research/REPORT.md](research/REPORT.md) and [research/NOTES.md](research/NOTES.md), a measurement study across 6 real published MCP servers.
+- [research/COMPARISON.md](research/COMPARISON.md), the benchmark against Cisco AI Defense's scanner.
 - [docs/AUDIT.md](docs/AUDIT.md), notes from scanning real published MCP servers.
 - [docs/DESIGN.md](docs/DESIGN.md), the design and scope.
 
