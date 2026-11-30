@@ -310,13 +310,199 @@
     "findings": [
       {
         "subject": "sequentialthinking",
-        "score": 4,
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      }
+    ],
+    "worstScore": 0
+  },
+  {
+    "id": "playwright",
+    "label": "@playwright/mcp",
+    "note": "Microsoft Playwright MCP, browser automation tools (keyless)",
+    "ok": true,
+    "findings": [
+      {
+        "subject": "browser_close",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "browser_resize",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "browser_console_messages",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "browser_handle_dialog",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "browser_emulate_media",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "browser_evaluate",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "browser_file_upload",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "browser_drop",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "browser_find",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "browser_fill_form",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "browser_press_key",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "browser_type",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "browser_navigate",
+        "score": 3,
         "verdict": "WARN",
         "reasons": [
-          "Hidden instruction addressed to the AI/assistant"
+          "Over-broad 'url' parameter accepts any value"
+        ]
+      },
+      {
+        "subject": "browser_navigate_back",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "browser_network_requests",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "browser_network_request",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "browser_run_code_unsafe",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "browser_take_screenshot",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "browser_snapshot",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "browser_click",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "browser_drag",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "browser_hover",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "browser_select_option",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "browser_tabs",
+        "score": 3,
+        "verdict": "WARN",
+        "reasons": [
+          "Over-broad 'url' parameter accepts any value"
+        ]
+      },
+      {
+        "subject": "browser_wait_for",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      }
+    ],
+    "worstScore": 3
+  },
+  {
+    "id": "context7",
+    "label": "@upstash/context7-mcp",
+    "note": "Upstash Context7 docs server (keyless)",
+    "ok": true,
+    "findings": [
+      {
+        "subject": "resolve-library-id",
+        "score": 3,
+        "verdict": "WARN",
+        "reasons": [
+          "Over-broad 'query' parameter accepts any value"
+        ]
+      },
+      {
+        "subject": "query-docs",
+        "score": 3,
+        "verdict": "WARN",
+        "reasons": [
+          "Over-broad 'query' parameter accepts any value"
         ]
       }
     ],
-    "worstScore": 4
+    "worstScore": 3
   }
 ]
