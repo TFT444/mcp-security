@@ -44,8 +44,10 @@ follow them. `mcp-security` inspects that text and blocks the dangerous cases.
 
 ```bash
 npm install
-npm test          # 14 tests: engine + end-to-end guard + scanner
+npm test          # engine + end-to-end guard + scanner + study
 npm run demo      # watch the attack succeed, then the guard block it (no API key)
+npm run theater   # a paced, colored attack-vs-defense scene, nice to screen-record
+npm run study     # scan real published MCP servers and write research/REPORT.md
 ```
 
 ### Scan a server (offensive / audit)
