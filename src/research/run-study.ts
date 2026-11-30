@@ -47,7 +47,7 @@ async function main(): Promise<void> {
   const results: TargetResult[] = [];
   for (const target of TARGETS) {
     process.stdout.write(`scanning ${target.label} ... `);
-    const r = await scanTarget(target);
+    const r = await scanTarget(target, 90000);
     results.push(r);
     console.log(r.ok ? `${r.findings.length} tools, worst ${r.worstScore}/10` : `failed (${r.error})`);
   }

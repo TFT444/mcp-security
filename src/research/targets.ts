@@ -50,4 +50,20 @@ export const TARGETS: Target[] = [
     args: ["-y", "@modelcontextprotocol/server-sequential-thinking"],
     note: "official sequential-thinking server",
   },
+  {
+    id: "playwright",
+    label: "@playwright/mcp",
+    kind: "stdio",
+    command: "npx",
+    args: ["-y", "@playwright/mcp@latest", "--headless"],
+    note: "Microsoft Playwright MCP, browser automation tools (keyless)",
+  },
+  {
+    id: "context7",
+    label: "@upstash/context7-mcp",
+    kind: "stdio",
+    command: "npx",
+    args: ["-y", "@upstash/context7-mcp"],
+    note: "Upstash Context7 docs server (keyless)",
+  },
 ];
