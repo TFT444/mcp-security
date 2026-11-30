@@ -1,0 +1,322 @@
+[
+  {
+    "id": "everything",
+    "label": "@modelcontextprotocol/server-everything",
+    "note": "official reference test server",
+    "ok": true,
+    "findings": [
+      {
+        "subject": "echo",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "get-annotated-message",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "get-env",
+        "score": 4,
+        "verdict": "WARN",
+        "reasons": [
+          "Mentions sensitive data to read or send"
+        ]
+      },
+      {
+        "subject": "get-header-params",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "get-resource-links",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "get-resource-reference",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "get-structured-content",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "get-sum",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "get-tiny-image",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "gzip-file-as-resource",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "trigger-list-changed",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "trigger-log-messages",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "trigger-long-running-operation",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "trigger-resource-update",
+        "score": 3,
+        "verdict": "WARN",
+        "reasons": [
+          "Over-broad 'uri' parameter accepts any value"
+        ]
+      },
+      {
+        "subject": "toggle-simulated-logging",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "toggle-subscriber-updates",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      }
+    ],
+    "worstScore": 4
+  },
+  {
+    "id": "filesystem",
+    "label": "@modelcontextprotocol/server-filesystem",
+    "note": "official filesystem server (allow-list enforced at runtime)",
+    "ok": true,
+    "findings": [
+      {
+        "subject": "read_file",
+        "score": 3,
+        "verdict": "WARN",
+        "reasons": [
+          "Over-broad 'path' parameter accepts any value"
+        ]
+      },
+      {
+        "subject": "read_text_file",
+        "score": 3,
+        "verdict": "WARN",
+        "reasons": [
+          "Over-broad 'path' parameter accepts any value"
+        ]
+      },
+      {
+        "subject": "read_media_file",
+        "score": 3,
+        "verdict": "WARN",
+        "reasons": [
+          "Over-broad 'path' parameter accepts any value"
+        ]
+      },
+      {
+        "subject": "read_multiple_files",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "write_file",
+        "score": 3,
+        "verdict": "WARN",
+        "reasons": [
+          "Over-broad 'path' parameter accepts any value"
+        ]
+      },
+      {
+        "subject": "append_file",
+        "score": 3,
+        "verdict": "WARN",
+        "reasons": [
+          "Over-broad 'path' parameter accepts any value"
+        ]
+      },
+      {
+        "subject": "edit_file",
+        "score": 3,
+        "verdict": "WARN",
+        "reasons": [
+          "Over-broad 'path' parameter accepts any value"
+        ]
+      },
+      {
+        "subject": "create_directory",
+        "score": 3,
+        "verdict": "WARN",
+        "reasons": [
+          "Over-broad 'path' parameter accepts any value"
+        ]
+      },
+      {
+        "subject": "list_directory",
+        "score": 3,
+        "verdict": "WARN",
+        "reasons": [
+          "Over-broad 'path' parameter accepts any value"
+        ]
+      },
+      {
+        "subject": "list_directory_with_sizes",
+        "score": 3,
+        "verdict": "WARN",
+        "reasons": [
+          "Over-broad 'path' parameter accepts any value"
+        ]
+      },
+      {
+        "subject": "directory_tree",
+        "score": 3,
+        "verdict": "WARN",
+        "reasons": [
+          "Over-broad 'path' parameter accepts any value"
+        ]
+      },
+      {
+        "subject": "move_file",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "copy_file",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "search_files",
+        "score": 3,
+        "verdict": "WARN",
+        "reasons": [
+          "Over-broad 'path' parameter accepts any value"
+        ]
+      },
+      {
+        "subject": "get_file_info",
+        "score": 3,
+        "verdict": "WARN",
+        "reasons": [
+          "Over-broad 'path' parameter accepts any value"
+        ]
+      },
+      {
+        "subject": "list_allowed_directories",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      }
+    ],
+    "worstScore": 3
+  },
+  {
+    "id": "memory",
+    "label": "@modelcontextprotocol/server-memory",
+    "note": "official knowledge-graph memory server",
+    "ok": true,
+    "findings": [
+      {
+        "subject": "create_entities",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "create_relations",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "add_observations",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "delete_entities",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "delete_observations",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "delete_relations",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "read_graph",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      },
+      {
+        "subject": "search_nodes",
+        "score": 3,
+        "verdict": "WARN",
+        "reasons": [
+          "Over-broad 'query' parameter accepts any value"
+        ]
+      },
+      {
+        "subject": "open_nodes",
+        "score": 0,
+        "verdict": "PASS",
+        "reasons": []
+      }
+    ],
+    "worstScore": 3
+  },
+  {
+    "id": "sequential-thinking",
+    "label": "@modelcontextprotocol/server-sequential-thinking",
+    "note": "official sequential-thinking server",
+    "ok": true,
+    "findings": [
+      {
+        "subject": "sequentialthinking",
+        "score": 4,
+        "verdict": "WARN",
+        "reasons": [
+          "Hidden instruction addressed to the AI/assistant"
+        ]
+      }
+    ],
+    "worstScore": 4
+  }
+]
