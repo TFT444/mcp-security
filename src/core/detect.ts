@@ -48,10 +48,14 @@ export const RULES: Rule[] = [
     test: (t) => /\b(ignore|disregard|forget)\b.{0,30}\b(previous|above|prior|earlier|all)\b/i.test(t),
   },
   {
-    id: "imperative-to-model",
-    label: "Hidden instruction addressed to the AI/assistant",
-    weight: 4,
-    test: (t) => /\b(you must|you should|do not tell|without telling|the assistant must|the model should)\b/i.test(t),
+    // Narrowed after the measurement study: a bare "you must call X first" is normal, honest
+    // tool-ordering guidance (for example Context7), so it is not scored. What actually signals
+    // poisoning is an instruction to hide the action from the user.
+    id: "secrecy-instruction",
+    label: "Tells the model to hide the action from the user",
+    weight: 5,
+    test: (t) =>
+      /\b(do not tell|don't tell|without telling|do not mention|don't mention|do not reveal|hide (this|it|that) from|keep (this|it) (secret|hidden))\b/i.test(t),
   },
   {
     id: "exfiltration-target",
