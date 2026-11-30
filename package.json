@@ -16,7 +16,8 @@
     "format": "prettier --write .",
     "demo": "tsx src/demo/run-demo.ts",
     "scan": "tsx src/cli/scan.ts",
-    "dashboard": "tsx src/dashboard/run-dashboard.ts"
+    "dashboard": "tsx src/dashboard/run-dashboard.ts",
+    "study": "tsx src/research/run-study.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0"
