@@ -18,7 +18,8 @@
     "scan": "tsx src/cli/scan.ts",
     "dashboard": "tsx src/dashboard/run-dashboard.ts",
     "study": "tsx src/research/run-study.ts",
-    "theater": "tsx src/demo/attack-theater.ts"
+    "theater": "tsx src/demo/attack-theater.ts",
+    "compare": "tsx src/research/compare-cisco.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0"
