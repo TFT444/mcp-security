@@ -1,0 +1,6 @@
+# Normalise line endings to LF across the repo (stops CRLF warnings on Windows checkouts).
+* text=auto eol=lf
+
+# Treat these as binary so git does not touch them.
+*.png binary
+*.ico binary
