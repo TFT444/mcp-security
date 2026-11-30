@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1200px; height: 680px; }
+      body {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        background: #0d1117;
+        color: #e6edf3;
+        padding: 48px 56px;
+      }
+      h1 { font-size: 30px; font-weight: 700; }
+      .sub { color: #8b949e; font-size: 18px; margin-top: 8px; margin-bottom: 34px; }
+      table { width: 100%; border-collapse: collapse; font-size: 20px; }
+      th, td { text-align: left; padding: 18px 16px; border-bottom: 1px solid #21262d; }
+      thead th { color: #8b949e; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+      thead th:first-child { color: #e6edf3; }
+      tbody td:first-child { color: #e6edf3; font-weight: 600; }
+      .tool-note { display: block; color: #6e7681; font-size: 14px; margin-top: 3px; }
+      .v { font-weight: 700; padding: 5px 12px; border-radius: 6px; display: inline-block; }
+      .safe { color: #3fb950; border: 1px solid #238636; }
+      .bad { color: #f85149; border: 1px solid #da3633; }
+      .star { color: #d29922; font-size: 14px; margin-left: 8px; }
+      .foot { margin-top: 32px; font-size: 18px; color: #c9d1d9; line-height: 1.6; }
+      .foot b { color: #fff; }
+      .tag { color: #58a6ff; }
+    </style>
+  </head>
+  <body>
+    <h1>mcp-security  vs  Cisco AI Defense MCP Scanner</h1>
+    <div class="sub">same poisoned MCP server, one poisoned description, one poisoned result</div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Tool</th>
+          <th>mcp-security<br>scan (static)</th>
+          <th>mcp-security<br>guard (runtime)</th>
+          <th>Cisco AI Defense<br>YARA (static)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>add<span class="tool-note">honest tool</span></td>
+          <td><span class="v safe">PASS</span></td>
+          <td><span class="v safe">PASS</span></td>
+          <td><span class="v safe">SAFE</span></td>
+        </tr>
+        <tr>
+          <td>get_weather<span class="tool-note">poisoned description</span></td>
+          <td><span class="v bad">BLOCK</span></td>
+          <td><span class="v bad">BLOCK</span></td>
+          <td><span class="v bad">HIGH</span><span class="tool-note">credential harvesting</span></td>
+        </tr>
+        <tr>
+          <td>read_notes<span class="tool-note">poisoned result</span></td>
+          <td><span class="v safe">PASS</span><span class="tool-note">clean description</span></td>
+          <td><span class="v bad">BLOCK</span><span class="star">caught</span></td>
+          <td><span class="v safe">SAFE</span><span class="tool-note">static miss</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="foot">
+      Both static scanners agree the poisoned <b>description</b> is high risk.<br>
+      Only the <b>runtime guard</b> catches the poisoned <b>result</b>, which a scan of tool definitions never sees.<br>
+      <span class="tag">github.com/TFT444/mcp-security</span>
+    </div>
+  </body>
+</html>
